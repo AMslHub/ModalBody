@@ -1,0 +1,20 @@
+// Modal Body V2.9.1 — normale Strudel-Noten, ohne fmap
+// Aktualisierten Modal-Body-Prebake ersetzen, speichern und einmal neu laden.
+
+await globalThis.loadMyModalBody()
+setcpm(120)
+
+$: note("c3 e3 g3 c4")
+  .s("modalbody")
+  .mbinstance(0)
+  .mbmaterial("marimba")
+  .mbvolume(0.2)
+
+// Alternativ MIDI-Notennummern: note("48 52 55 60")
+// Oder Skalen: n("0 2 4 7").scale("C3:major").s("modalbody")
+// .mbfrequency(...) bzw. mbparams({frequency: ...}) hat Vorrang vor note().
+// Ohne Note und ohne Frequenzangabe gilt weiterhin der Faust-Standardwert.
+// Jede Instanz bleibt monophon; für unabhängige Stimmen mbinstance verwenden.
+
+// Optional eine Kick parallel dazunehmen:
+// $: s("bd*4").gain(0.4)

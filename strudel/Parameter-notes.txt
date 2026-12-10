@@ -1,0 +1,150 @@
+Modal Body V2.9.1 — Parameter und Bedienung
+
+INSTALLATION
+Den vollständigen Inhalt von Modal-Body-Prebake-v2.9.1.txt in Strudel Warm
+unter Settings > Prebake einfügen, speichern und neu laden. Vorhandene andere
+Prebakes können davor stehen bleiben. Einen älteren Modal-Body-Prebake vollständig
+durch den neuen ersetzen. Danach in jedem Modal-Body-Pattern:
+
+await globalThis.loadMyModalBody()
+s("modalbody").mbmaterial("steelplate").mbexcitation("particle")
+
+Der Prebake enthält WASM, Parameterbeschreibung und AudioWorklet. Es müssen
+keine Dateien gehostet werden. Die separaten WASM/JSON-Dateien dienen dem
+Nachbau und anderen Integrationen. Strudel Warm selbst bleibt eine Web-App.
+Erforderlich: aktueller Browser mit AudioWorklet, WebAssembly SIMD und HTTPS.
+
+PARAMETERREGELN
+.mbparams({material:'steelplate', excitation:'particle', decay:1.8}) setzt
+mehrere Werte gemeinsam. Die unten aufgeführten kurzen Schlüssel gelten
+im Objekt; auch die mb-Methodennamen und vollständigen Faust-Labels sind erlaubt.
+Einzelne .mb...()-Methoden haben Vorrang vor den Werten aus .mbparams(),
+unabhängig von ihrer Reihenfolge in der Kette. Mehrere mbparams-Aufrufe werden
+zusammengeführt; der spätere Wert desselben Schlüssels gewinnt.
+
+Mini-Notation wird über die einzelnen Methoden verwendet:
+.mbposition("0.2 0.7 0.4").mbdecay("<0.5 1.8>")
+Im gemeinsamen Objekt feste Zahlen und symbolische Namen mit einfachen
+Anführungszeichen verwenden, etwa material:'steelplate'. Warm interpretiert
+doppelte Anführungszeichen und Backticks als Mini-Notation. Solche Pattern-
+Objekte gehören in die einzelnen .mb...()-Methoden, nicht in .mbparams().
+
+JEDES Ereignis beginnt mit den Faust-Standardwerten und überschreibt diese
+mit seinen Parametern. note() liefert die Frequenz, sofern keine Modal-Body-
+Frequenz ausdrücklich gesetzt wurde. Fehlende Werte werden nicht vom vorigen Anschlag geerbt.
+Ein s("modalbody")-Ereignis erzeugt standardmäßig einen manuellen Anschlag.
+Das ist die einzige Triggerkonvention: der Faust-HIT-Standard selbst ist 0.
+.mbhit(0) übernimmt nur Parameter, ohne manuellen Anschlag. Auto bleibt
+unabhängig davon der originale Faust-Autotrigger.
+
+Zahlen und numerische Strings werden akzeptiert. Werte werden auf die
+Faust-Grenzen begrenzt; ganzzahlige Schalter/Menüs und Modes werden gerastert.
+Fließkommaregler werden nicht künstlich auf ihre GUI-Schrittweite gerundet.
+Ungültige Namen, NaN und unbekannte mbparams-Schlüssel erzeugen einen Fehler.
+Symbolnamen sind unabhängig von Großschreibung, Leerzeichen und Bindestrichen.
+Numerische Strings haben Vorrang: Akkord "7" ist Index 7 (maj7), dom7 ist 18.
+
+MEHRERE KLANGKÖRPER
+await globalThis.loadMyModalBody({instances: 2}) lädt die Körper 0 und 1.
+.mbinstance(0) bzw. .mbinstance(1) wählt den Körper eines Ereignisses.
+Alternativ .mbparams({instance:1, material:'wood'}); .mbinstance() hat Vorrang.
+Auch .mbinstance("0 1") als Mini-Notation ist möglich. Ohne Angabe gilt ID 0.
+mbinstance ist ein zusätzlicher Routing-Parameter, kein Faust-Klangregler.
+Erlaubt sind ganzzahlige IDs 0..7, auch als numerische Strings. Die gewünschte
+Anzahl (1..8) muss vor dem Abspielen geladen werden. Ungeladene IDs erzeugen
+einen Fehler mit Ladehinweis; es gibt keine versteckte DSP-Erzeugung beim Hit.
+
+Jeder Körper besitzt eigene Parameter, Trigger-Queue, WASM-Speicher und
+Resonatorzustände. Mehrere Spuren mit derselben ID teilen sich denselben Körper.
+Alle 53 Klangregler, 37 Materialien und zehn Anregungen gelten pro Körper.
+Die Ausgänge werden addiert, ohne automatische Pegelnormalisierung. Deshalb
+bei mehreren Körpern mit niedrigerer mbvolume starten.
+
+Mehr Instanzen erhöhen CPU- und Speicherbedarf annähernd proportional.
+Jede Instanz besitzt 16 MiB WASM-Speicher zuzüglich Browser-/Host-Verwaltung.
+Auch ein stummer/gestoppter Körper rechnet weiter. Nur so bleibt sein laufender
+DSP-Zustand erhalten. Mit zwei beginnen; 5..8 sind nicht praktisch geprüft.
+Neue Körper möglichst bei gestopptem Pattern laden: deren erstmalige
+Initialisierung auf dem Audio-Thread kann laufende Wiedergabe unterbrechen.
+Weniger Instanzen anzugeben entfernt bereits geladene Körper nicht. Um Anzahl
+und Rechenlast wieder zu reduzieren, die Seite neu laden und weniger laden.
+
+MONOPHONER KLANGKÖRPER UND TIMING
+Jede Instanz bleibt ein dauerhaft aktiver monophoner Körper. Parameteränderungen
+wirken auf ihren gesamten bereits schwingenden Körper. Ein Material-/Frequenzwechsel
+kann daher auch den bestehenden Nachklang verändern, entsprechend der DSP.
+Es gibt keine neue Stimme und keine DSP-Initialisierung pro Anschlag.
+
+Strudel übergibt die absolute Audiozeit. Rechtzeitig eingegangene Ereignisse
+werden auf das nächste Sample gerundet; der Audioblock wird an dieser Stelle
+geteilt. Alle Parameter stehen vor der steigenden HIT-Flanke bereit. HIT ist
+ein Sample hoch und danach niedrig. Gleichzeitige oder direkt benachbarte
+Anschläge werden im Monokörper mit mindestens zwei Samples Abstand ausgeführt
+(bei 48 kHz: 41,67 Mikrosekunden). Das verhindert verschluckte steigende Flanken.
+Verspätet empfangene Ereignisse können nicht rückwirkend gespielt werden;
+sie laufen ab dem nächsten verfügbaren Sample und werden in status() gezählt.
+
+Die tatsächliche AudioWorklet-Blocklänge wird bei jedem Aufruf gelesen.
+Interne Teilstücke sind maximal 256 Samples groß; 128 ist keine Voraussetzung.
+Die Warteschlange ist auf 4096 Ereignisse begrenzt; Überlauf wird gemeldet.
+
+WIEDERHOLTES AUSFÜHREN UND STOP
+loadMyModalBody() kann wiederholt und gleichzeitig aufgerufen werden. Es lädt
+die bestehenden Instanzen wieder, registriert die Methoden einmal und erneuert
+bei jedem Aufruf die Sound-Anmeldung. Nach einem Projektwechsel werden die
+vorhandenen Körper mit dem neuen Strudel-Master verbunden. Diese Verbindung
+wird auch vor jedem Anschlag geprüft; es entstehen keine doppelten Routen.
+Beim Zurückwechseln genügt die Initialisierungszeile im Projekt, ohne Strg+R.
+Weitere angeforderte Körper werden ergänzt; kleinere/default Aufrufe entfernen
+keine Körper. Pro Aufruf werden in ALLEN Körpern ausstehende Anschläge verworfen
+und ihre Ausgänge wieder geöffnet; Resonatorzustände bleiben erhalten.
+Darum die Initialisierungszeile bei jeder Pattern-Ausführung beibehalten.
+
+Die Stop-Taste des geprüften Strudel Warm leert alle Queues, schaltet überall
+Auto aus und blendet alle Ausgänge kurz aus. Die DSPs laufen weiter. Bei erneutem
+Start werden die Ausgänge geöffnet und der nächste Event setzt seine Parameter.
+Der Zustand wird dabei nicht gelöscht. Alternativ modalBody.stop()/resume().
+Einzeln: modalBody.getInstance(1).stop()/resume(). Stop beendet nicht das Pattern;
+weiter eintreffende Ereignisse werden bei stummem Ausgang verarbeitet.
+Wenn sich die Warm-Scheduler-API künftig ändert, ist die manuelle Stop-Methode
+der Rückfallweg. Ein geschlossener/ersetzter AudioContext braucht zwangsläufig
+eine neue Instanz; normaler Pattern-Neustart verwendet denselben AudioContext.
+
+STEUERUNG UND EFFEKTE
+Jeder Klangkörper ist einmal mit Strudels Master-Ausgang verbunden.
+Pro-Ereignis-Effektketten wie .gain(), .room(), .lpf(), .pan(), .orbit(),
+ADSR und Noten-Dauer werden für dieses Instrument nicht angewendet. Verwende
+.mbvolume(), .mbstereo(), .mbfrequency(), .mbdecay() und die übrigen DSP-Regler.
+Normale Strudel-Noten werden automatisch in die Modal-Body-Frequenz umgerechnet:
+note("c3 e3 g3 c4").s("modalbody").mbvolume(0.2)
+Auch note("48 52 55 60") und n("0 2 4 7").scale("C3:major") funktionieren.
+Die Umrechnung erfolgt mit Strudels getFreq() vor dem Einreihen des Ereignisses;
+kein fmap und keine eigene Umrechnung im Pattern sind nötig.
+Priorität: mbfrequency > mbparams-Frequenz > note > Faust-Standardwert.
+Die drei Frequenzschlüssel im Objekt bleiben frequency, mbfrequency und das
+vollständige Faust-Label. Alle Frequenzen werden auf die Faust-Grenzen begrenzt.
+note() bestimmt die Grundfrequenz des Materialmodells, keine garantiert reine
+Sinustonhöhe. Die Materialverhältnisse bleiben unverändert. Jede Instanz bleibt
+monophon; gleichzeitige Noten erzeugen keine zusätzlichen unabhängigen Stimmen.
+Diese Begrenzung verhindert mehrere parallel verbundene Ausgänge desselben
+Körpers und erhält seinen zusammenhängenden Nachklang. Offline-Export über
+Strudels Export-Menü ist für diese dauerhafte Quelle nicht implementiert.
+
+.mbmodes() ist weiterhin steuerbar und startet bei 96. Es reduziert nicht die
+Anzahl kompilierter Resonatorinstanzen. MAX_BANKS bleibt fest auf 4.
+.mbdecay() ist der originale Faktor 0.1..4, keine zugesicherte Sekundenangabe.
+.mbposition() wird deutlicher mit .mbstrikeamount() oberhalb 0.
+
+DIAGNOSE
+await globalThis.modalBody.status()
+liefert den Status von Körper 0; await modalBody.statusAll() liefert alle.
+await modalBody.getInstance(1).status() liefert nur Körper 1.
+modalBody.instanceIds listet alle geladenen IDs auf.
+Der Status enthält instanceId, sampleRate, events, late, maxLateFrames,
+separated, nonfinite, pending, initializations, maxBlock, die aktuellen
+Klangparameter unter parameters und die sechs originalen Faust-Meter.
+initializations bleibt bei normalem wiederholtem Laden 1. late zählt zu spät
+angekommene Ereignisse, nicht Audioaussetzer des Betriebssystems.
+
+Die folgende Liste wird automatisch aus den tatsächlich kompilierten
+Faust-Modulen erzeugt. init ist der Standardwert; min/max sind die Grenzen.

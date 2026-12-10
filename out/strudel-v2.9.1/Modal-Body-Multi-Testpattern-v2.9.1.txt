@@ -1,0 +1,30 @@
+// Modal Body V2.9.1 — zwei unabhängige Klangkörper
+// Aktualisierten Prebake speichern und einmal neu laden.
+// Diesen vollständigen Text anschließend im Pattern-Editor ausführen.
+// Beide Instanzen vor dem Abspielen laden; spätere Ausführungen verwenden sie wieder.
+
+await globalThis.loadMyModalBody({instances: 2})
+setcpm(90)
+
+stack(
+  s("modalbody*4")
+    .mbinstance(0)
+    .mbparams({material:'steelplate', excitation:'particle', frequency:220,
+               decay:1.8, duration:35, density:0.55, volume:0.15})
+    .mbposition("0.2 0.7 0.4"),
+  s("modalbody*3")
+    .mbinstance(1)
+    .mbparams({material:'wood', excitation:'felt', frequency:110,
+               decay:0.5, volume:0.15})
+    .mbposition("0.3 0.6")
+)
+
+// Alternative: .mbparams({instance:1, material:'wood', volume:0.15})
+// .mbinstance("0 1") kann Ereignisse abwechselnd auf beide Körper verteilen.
+// Spuren mit derselben ID teilen sich einen Körper und beeinflussen dessen Nachklang.
+// Ausgänge werden addiert: bei mehr Instanzen mbvolume entsprechend reduzieren.
+// Jede geladene Instanz kostet auch in Spielpausen Rechenleistung.
+// await modalBody.statusAll()       // Status aller geladenen Körper
+// modalBody.getInstance(1).stop()    // nur Körper 1 ausblenden, Auto/Queue stoppen
+// modalBody.getInstance(1).resume()  // seinen Ausgang wieder öffnen
+// modalBody.stop()                  // alle Körper stoppen
