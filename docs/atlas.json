@@ -1,0 +1,964 @@
+[
+  {
+    "id": 0,
+    "name": "Wood",
+    "symbol": "wood",
+    "category": "Materialobjekte",
+    "character": "Trockenes Holz, kurze Resonanzen",
+    "ratios": [
+      1.0,
+      2.76,
+      3.8,
+      5.4,
+      8.2,
+      9.6,
+      12.5,
+      14.1
+    ],
+    "preset": {
+      "material": 0,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-00.wav"
+  },
+  {
+    "id": 1,
+    "name": "Glass",
+    "symbol": "glass",
+    "category": "Materialobjekte",
+    "character": "Gläsern und spröde",
+    "ratios": [
+      1.0,
+      2.32,
+      4.15,
+      5.72,
+      6.8,
+      8.35,
+      9.3,
+      11.2
+    ],
+    "preset": {
+      "material": 1,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-01.wav"
+  },
+  {
+    "id": 2,
+    "name": "Metal",
+    "symbol": "metal",
+    "category": "Materialobjekte",
+    "character": "Metallischer Ausgangspunkt",
+    "ratios": [
+      1.0,
+      1.48,
+      2.14,
+      2.97,
+      4.08,
+      5.43,
+      6.82,
+      8.21
+    ],
+    "preset": {
+      "material": 2,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-02.wav"
+  },
+  {
+    "id": 3,
+    "name": "Ceramic",
+    "symbol": "ceramic",
+    "category": "Materialobjekte",
+    "character": "Heller keramischer Anschlag",
+    "ratios": [
+      1.0,
+      1.62,
+      2.8,
+      3.55,
+      4.65,
+      5.7,
+      7.1,
+      8.6
+    ],
+    "preset": {
+      "material": 3,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-03.wav"
+  },
+  {
+    "id": 4,
+    "name": "Stone",
+    "symbol": "stone",
+    "category": "Materialobjekte",
+    "character": "Kompakt und steinig",
+    "ratios": [
+      1.0,
+      2.76,
+      4.43,
+      5.83,
+      7.2,
+      8.35,
+      10.1,
+      12.4
+    ],
+    "preset": {
+      "material": 4,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-04.wav"
+  },
+  {
+    "id": 5,
+    "name": "Sheet Drum",
+    "symbol": "sheetdrum",
+    "category": "Membranen",
+    "character": "Dünne Trommelfläche",
+    "ratios": [
+      1.0,
+      1.27,
+      1.59,
+      1.83,
+      2.21,
+      2.74,
+      3.38,
+      3.91
+    ],
+    "preset": {
+      "material": 5,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-05.wav"
+  },
+  {
+    "id": 6,
+    "name": "Oil Barrel",
+    "symbol": "oilbarrel",
+    "category": "Hohlkörper",
+    "character": "Blechfass mit Luftbass",
+    "ratios": [
+      1.0,
+      1.18,
+      1.43,
+      1.86,
+      2.13,
+      2.71,
+      3.27,
+      3.86
+    ],
+    "preset": {
+      "material": 6,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-06.wav"
+  },
+  {
+    "id": 7,
+    "name": "Metal Tube",
+    "symbol": "metaltube",
+    "category": "Metallklänge",
+    "character": "Biegender Metallstab im Rohrformat",
+    "ratios": [
+      1.0,
+      2.756,
+      5.404,
+      8.933,
+      13.34,
+      18.64,
+      24.82,
+      31.89
+    ],
+    "preset": {
+      "material": 7,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-07.wav"
+  },
+  {
+    "id": 8,
+    "name": "Gong",
+    "symbol": "gong",
+    "category": "Metallklänge",
+    "character": "Dicht, breit und aufblühend",
+    "ratios": [
+      1.0,
+      1.36,
+      1.72,
+      2.13,
+      2.45,
+      2.91,
+      3.58,
+      4.21
+    ],
+    "preset": {
+      "material": 8,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-08.wav"
+  },
+  {
+    "id": 9,
+    "name": "Steel Plate",
+    "symbol": "steelplate",
+    "category": "Metallklänge",
+    "character": "Industrielle Stahlplatte",
+    "ratios": [
+      1.0,
+      1.39,
+      1.57,
+      2.18,
+      2.49,
+      2.83,
+      3.38,
+      3.72
+    ],
+    "preset": {
+      "material": 9,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-09.wav"
+  },
+  {
+    "id": 10,
+    "name": "Bell",
+    "symbol": "bell",
+    "category": "Metallklänge",
+    "character": "Glockig und lang tragend",
+    "ratios": [
+      1.0,
+      1.51,
+      2.0,
+      2.4,
+      3.0,
+      3.76,
+      4.18,
+      5.13
+    ],
+    "preset": {
+      "material": 10,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-10.wav"
+  },
+  {
+    "id": 11,
+    "name": "Cymbal",
+    "symbol": "cymbal",
+    "category": "Metallklänge",
+    "character": "Rauschige Metallkrone",
+    "ratios": [
+      1.0,
+      1.52,
+      2.14,
+      2.92,
+      4.12,
+      5.73,
+      7.9,
+      10.8
+    ],
+    "preset": {
+      "material": 11,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-11.wav"
+  },
+  {
+    "id": 12,
+    "name": "African Log Drum",
+    "symbol": "africanlogdrum",
+    "category": "Hohlkörper",
+    "character": "Holzkörper mit Hohlraum",
+    "ratios": [
+      1.0,
+      1.37,
+      2.76,
+      3.25,
+      4.45,
+      5.4,
+      6.85,
+      8.93
+    ],
+    "preset": {
+      "material": 12,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-12.wav"
+  },
+  {
+    "id": 13,
+    "name": "Djembe",
+    "symbol": "djembe",
+    "category": "Membranen",
+    "character": "Handtrommel zwischen Bass und Randton",
+    "ratios": [
+      1.0,
+      1.59,
+      2.14,
+      2.3,
+      2.65,
+      2.92,
+      3.5,
+      4.06
+    ],
+    "preset": {
+      "material": 13,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-13.wav"
+  },
+  {
+    "id": 14,
+    "name": "Taiko",
+    "symbol": "taiko",
+    "category": "Membranen",
+    "character": "Großer, tiefer Trommelkörper",
+    "ratios": [
+      1.0,
+      1.11,
+      1.59,
+      1.83,
+      2.14,
+      2.3,
+      2.65,
+      2.92
+    ],
+    "preset": {
+      "material": 14,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-14.wav"
+  },
+  {
+    "id": 15,
+    "name": "Singing Bowl",
+    "symbol": "singingbowl",
+    "category": "Metallklänge",
+    "character": "Metallische Klangschale",
+    "ratios": [
+      1.0,
+      2.71,
+      4.91,
+      7.76,
+      11.12,
+      15.03,
+      19.48,
+      24.47
+    ],
+    "preset": {
+      "material": 15,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-15.wav"
+  },
+  {
+    "id": 16,
+    "name": "Crystal Bowl",
+    "symbol": "crystalbowl",
+    "category": "Materialobjekte",
+    "character": "Helle kristalline Schale",
+    "ratios": [
+      1.0,
+      2.74,
+      5.05,
+      8.03,
+      11.65,
+      15.95,
+      20.87,
+      26.4
+    ],
+    "preset": {
+      "material": 16,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-16.wav"
+  },
+  {
+    "id": 17,
+    "name": "Frame Drum",
+    "symbol": "framedrum",
+    "category": "Membranen",
+    "character": "Ideale Kreisfell-Verhältnisse",
+    "ratios": [
+      1.0,
+      1.59334,
+      2.13555,
+      2.29542,
+      2.65307,
+      2.9173,
+      3.15546,
+      3.50015
+    ],
+    "preset": {
+      "material": 17,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-17.wav"
+  },
+  {
+    "id": 18,
+    "name": "Udu",
+    "symbol": "udu",
+    "category": "Hohlkörper",
+    "character": "Tonkrug mit Luftimpuls",
+    "ratios": [
+      1.0,
+      2.35,
+      3.61,
+      4.83,
+      5.71,
+      7.12,
+      8.9,
+      11.4
+    ],
+    "preset": {
+      "material": 18,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-18.wav"
+  },
+  {
+    "id": 19,
+    "name": "Bamboo Drum",
+    "symbol": "bamboodrum",
+    "category": "Hohlkörper",
+    "character": "Hölzern-hohler Bambuskörper",
+    "ratios": [
+      1.0,
+      1.84,
+      2.76,
+      4.1,
+      5.4,
+      6.7,
+      8.93,
+      11.1
+    ],
+    "preset": {
+      "material": 19,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-19.wav"
+  },
+  {
+    "id": 20,
+    "name": "Tabla",
+    "symbol": "tabla",
+    "category": "Membranen",
+    "character": "Gestimmte, komplexe Fellfarbe",
+    "ratios": [
+      1.0,
+      2.01,
+      2.99,
+      4.03,
+      5.05,
+      6.1,
+      7.3,
+      8.45
+    ],
+    "preset": {
+      "material": 20,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-20.wav"
+  },
+  {
+    "id": 21,
+    "name": "Steel Tongue Drum",
+    "symbol": "steeltonguedrum",
+    "category": "Metallklänge",
+    "character": "Tonale Metallzungen",
+    "ratios": [
+      1.0,
+      2.01,
+      2.98,
+      4.13,
+      5.56,
+      6.73,
+      8.25,
+      10.4
+    ],
+    "preset": {
+      "material": 21,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-21.wav"
+  },
+  {
+    "id": 22,
+    "name": "Hammered Strings",
+    "symbol": "hammeredstrings",
+    "category": "Saiten",
+    "character": "Angeschlagene steife Saite",
+    "ratios": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0
+    ],
+    "preset": {
+      "material": 22,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-22.wav"
+  },
+  {
+    "id": 23,
+    "name": "Plucked Strings",
+    "symbol": "pluckedstrings",
+    "category": "Saiten",
+    "character": "Gezupfte Saite mit Auslenkung",
+    "ratios": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0
+    ],
+    "preset": {
+      "material": 23,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-23.wav"
+  },
+  {
+    "id": 24,
+    "name": "Prepared Piano",
+    "symbol": "preparedpiano",
+    "category": "Saiten",
+    "character": "Statisch präparierte Klaviersaite",
+    "ratios": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0
+    ],
+    "preset": {
+      "material": 24,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-24.wav"
+  },
+  {
+    "id": 25,
+    "name": "Kalimba",
+    "symbol": "kalimba",
+    "category": "Stäbe",
+    "character": "Kurzer Zungenton",
+    "ratios": [
+      1.0,
+      6.27,
+      17.55,
+      34.4,
+      56.9,
+      84.8,
+      118.0,
+      156.0
+    ],
+    "preset": {
+      "material": 25,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-25.wav"
+  },
+  {
+    "id": 26,
+    "name": "Vibraphone",
+    "symbol": "vibraphone",
+    "category": "Stäbe",
+    "character": "Metallstab mit weichem Anschlag",
+    "ratios": [
+      1.0,
+      4.0,
+      10.0,
+      16.3,
+      23.1,
+      29.9,
+      39.4,
+      49.5
+    ],
+    "preset": {
+      "material": 26,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-26.wav"
+  },
+  {
+    "id": 27,
+    "name": "Marimba",
+    "symbol": "marimba",
+    "category": "Stäbe",
+    "character": "Warmer gestimmter Holzstab",
+    "ratios": [
+      1.0,
+      4.0,
+      10.1,
+      16.5,
+      24.3,
+      31.8,
+      42.0,
+      52.3
+    ],
+    "preset": {
+      "material": 27,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-27.wav"
+  },
+  {
+    "id": 28,
+    "name": "Tubular Bells",
+    "symbol": "tubularbells",
+    "category": "Metallklänge",
+    "character": "Röhrenglocke mit Einzelteiltönen",
+    "ratios": [
+      1.0,
+      2.01,
+      2.76,
+      3.54,
+      4.76,
+      5.4,
+      6.71,
+      8.93
+    ],
+    "preset": {
+      "material": 28,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-28.wav"
+  },
+  {
+    "id": 29,
+    "name": "Spring Resonator",
+    "symbol": "springresonator",
+    "category": "Metallklänge",
+    "character": "Unregelmäßiger Federnachklang",
+    "ratios": [
+      1.0,
+      1.31,
+      1.86,
+      2.42,
+      3.28,
+      4.19,
+      5.65,
+      7.13
+    ],
+    "preset": {
+      "material": 29,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-29.wav"
+  },
+  {
+    "id": 30,
+    "name": "Waterphone",
+    "symbol": "waterphone",
+    "category": "Metallklänge",
+    "character": "Schwebender Waterphone-Charakter",
+    "ratios": [
+      1.0,
+      1.42,
+      1.91,
+      2.38,
+      2.95,
+      3.54,
+      4.32,
+      5.08
+    ],
+    "preset": {
+      "material": 30,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-30.wav"
+  },
+  {
+    "id": 31,
+    "name": "Snare Drum",
+    "symbol": "snaredrum",
+    "category": "Membranen",
+    "character": "Fellimpuls mit Drahtgeräusch",
+    "ratios": [
+      1.0,
+      1.59334,
+      2.13555,
+      2.29542,
+      2.65307,
+      2.9173,
+      3.15546,
+      3.50015
+    ],
+    "preset": {
+      "material": 31,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-31.wav"
+  },
+  {
+    "id": 32,
+    "name": "Musical Saw",
+    "symbol": "musicalsaw",
+    "category": "Metallklänge",
+    "character": "Schmaler singender Sägeton",
+    "ratios": [
+      1.0,
+      1.94,
+      2.68,
+      3.77,
+      4.83,
+      6.25,
+      7.82,
+      9.45
+    ],
+    "preset": {
+      "material": 32,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-32.wav"
+  },
+  {
+    "id": 33,
+    "name": "Open Air Tube",
+    "symbol": "openairtube",
+    "category": "Luftsäulen",
+    "character": "Offenes Rohr: ganze Vielfache",
+    "ratios": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0
+    ],
+    "preset": {
+      "material": 33,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-33.wav"
+  },
+  {
+    "id": 34,
+    "name": "Closed Air Tube",
+    "symbol": "closedairtube",
+    "category": "Luftsäulen",
+    "character": "Geschlossenes Rohr: ungerade Vielfache",
+    "ratios": [
+      1.0,
+      3.0,
+      5.0,
+      7.0,
+      9.0,
+      11.0,
+      13.0,
+      15.0
+    ],
+    "preset": {
+      "material": 34,
+      "frequency": 220,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-34.wav"
+  },
+  {
+    "id": 35,
+    "name": "Bamboo Angklung",
+    "symbol": "bambooangklung",
+    "category": "Hohlkörper",
+    "character": "Bambusklang mit gekoppelter Farbe",
+    "ratios": [
+      1.0,
+      2.0,
+      2.78,
+      3.98,
+      5.32,
+      6.72,
+      8.48,
+      10.31
+    ],
+    "preset": {
+      "material": 35,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-35.wav"
+  },
+  {
+    "id": 36,
+    "name": "Irregular Scrap Metal",
+    "symbol": "irregularscrapmetal",
+    "category": "Metallklänge",
+    "character": "Dichtes unregelmäßiges Schrottmetall",
+    "ratios": [
+      1.0,
+      1.071,
+      1.37,
+      1.82,
+      1.91,
+      2.47,
+      3.08,
+      3.21
+    ],
+    "preset": {
+      "material": 36,
+      "frequency": 110,
+      "volume": 0.45,
+      "harmonicity": 0,
+      "excitation": 0,
+      "auto": 0
+    },
+    "audio": "assets/audio/body-36.wav"
+  }
+]

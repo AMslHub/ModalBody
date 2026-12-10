@@ -1,0 +1,604 @@
+{
+  "dspVersion": "2.9.1",
+  "sourceSHA256": "6ddd5fcb7e827ad726bf3bb87032a594753671f77e9f6219447126b27c1e1249",
+  "wasmSHA256": "2a97275bf4b18d8dca58784acf3008bf7f9d47a61ca4a00ad206e17212f847f3",
+  "sampleRate": 22050,
+  "channels": 1,
+  "seconds": 3,
+  "format": "PCM signed 16-bit WAV",
+  "normalization": false,
+  "clips": [
+    {
+      "id": 0,
+      "name": "Wood",
+      "file": "assets/audio/body-00.wav",
+      "preset": {
+        "material": 0,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.2304563894867897,
+      "rms": 0.019350665815766957,
+      "sha256": "c6fe6a57b69260377660dd66c229f21367f0409e88939d8fd0c91814b5e21234"
+    },
+    {
+      "id": 1,
+      "name": "Glass",
+      "file": "assets/audio/body-01.wav",
+      "preset": {
+        "material": 1,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.2875368446111679,
+      "rms": 0.020494623155025746,
+      "sha256": "72678a6ef22c6a452957a90e5d5c127357b039d307caa896ca24a2b51e3b054d"
+    },
+    {
+      "id": 2,
+      "name": "Metal",
+      "file": "assets/audio/body-02.wav",
+      "preset": {
+        "material": 2,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.48039864003658295,
+      "rms": 0.02501646248877139,
+      "sha256": "0700760e98cb77a2622074372995f7e0bf45e7f3dd3ac4e3d71fff0ad0032e17"
+    },
+    {
+      "id": 3,
+      "name": "Ceramic",
+      "file": "assets/audio/body-03.wav",
+      "preset": {
+        "material": 3,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.31060801446437836,
+      "rms": 0.020156416260797966,
+      "sha256": "d4cd8f96c9e3e9a091f89bcd531ae3ae30c0c2f416b6ba387b03fb7355064f4c"
+    },
+    {
+      "id": 4,
+      "name": "Stone",
+      "file": "assets/audio/body-04.wav",
+      "preset": {
+        "material": 4,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.2505035698413849,
+      "rms": 0.016699301997649577,
+      "sha256": "79bc79d03f75daca6591b0282c97c993f1a09079423f371a3302409136c27b94"
+    },
+    {
+      "id": 5,
+      "name": "Sheet Drum",
+      "file": "assets/audio/body-05.wav",
+      "preset": {
+        "material": 5,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.7876574695110321,
+      "rms": 0.022831945147300827,
+      "sha256": "6a6276982a91448e98651fe75fcb53779bfb6edeaff5f320cfd006e0b894a3cc"
+    },
+    {
+      "id": 6,
+      "name": "Oil Barrel",
+      "file": "assets/audio/body-06.wav",
+      "preset": {
+        "material": 6,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.8337340354919434,
+      "rms": 0.03055036695553729,
+      "sha256": "b9ea9b84d3bd0c8bc1e775e610eb59eeb12759e0db029e9a8db92fdf596eda73"
+    },
+    {
+      "id": 7,
+      "name": "Metal Tube",
+      "file": "assets/audio/body-07.wav",
+      "preset": {
+        "material": 7,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.30251485109329224,
+      "rms": 0.031290227655857324,
+      "sha256": "38b94461eb7ce3c8e2ee62c5c6c6c4d981e563d594a92904b8f6edf125c2d865"
+    },
+    {
+      "id": 8,
+      "name": "Gong",
+      "file": "assets/audio/body-08.wav",
+      "preset": {
+        "material": 8,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.7425852715969086,
+      "rms": 0.051668259636282056,
+      "sha256": "7354e87379fb49397d6dd1ffb401bd3c66ee6a94d1787642d5cf4f7040d173a1"
+    },
+    {
+      "id": 9,
+      "name": "Steel Plate",
+      "file": "assets/audio/body-09.wav",
+      "preset": {
+        "material": 9,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.8489116430282593,
+      "rms": 0.031149159094198565,
+      "sha256": "0248077be652caacd070be4030a0e3d268618419f4b852cd1c491353d8411fe5"
+    },
+    {
+      "id": 10,
+      "name": "Bell",
+      "file": "assets/audio/body-10.wav",
+      "preset": {
+        "material": 10,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.5727892220020294,
+      "rms": 0.049757280704504026,
+      "sha256": "66ae3734e4ea69493a6069e727e628825c46f26230a7da1b350aee8d5af5bb33"
+    },
+    {
+      "id": 11,
+      "name": "Cymbal",
+      "file": "assets/audio/body-11.wav",
+      "preset": {
+        "material": 11,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.7108500897884369,
+      "rms": 0.03224525743166378,
+      "sha256": "16a5954a57bba327a4f10911e0682e023e05b752c49e7e2e1dc71f1c0cd23da6"
+    },
+    {
+      "id": 12,
+      "name": "African Log Drum",
+      "file": "assets/audio/body-12.wav",
+      "preset": {
+        "material": 12,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.27192579209804535,
+      "rms": 0.016305144880152125,
+      "sha256": "7f4fff8d786f8089933172d077ee617b69b7d0cf46375dd1460d0df41f4c2747"
+    },
+    {
+      "id": 13,
+      "name": "Djembe",
+      "file": "assets/audio/body-13.wav",
+      "preset": {
+        "material": 13,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.51795294880867,
+      "rms": 0.01716969187239821,
+      "sha256": "14bbc805419bc838668b4bd1f766c7732d179f7368701a6e77cbbdcf9306a1bb"
+    },
+    {
+      "id": 14,
+      "name": "Taiko",
+      "file": "assets/audio/body-14.wav",
+      "preset": {
+        "material": 14,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.6003184914588928,
+      "rms": 0.025666674841374346,
+      "sha256": "775b8eae9b03fbe332a35833cac49c5bb12183e50649bf442303e6e6121113aa"
+    },
+    {
+      "id": 15,
+      "name": "Singing Bowl",
+      "file": "assets/audio/body-15.wav",
+      "preset": {
+        "material": 15,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.3858327567577362,
+      "rms": 0.05018117471094832,
+      "sha256": "ffab5bd74c9e4278cc03725af7609218c1eb1bd13501528e8c3513cd6d719561"
+    },
+    {
+      "id": 16,
+      "name": "Crystal Bowl",
+      "file": "assets/audio/body-16.wav",
+      "preset": {
+        "material": 16,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.23718439042568207,
+      "rms": 0.054578482885186526,
+      "sha256": "54aed9a239b92fe4df246feb88e412587f34c6adf2b78ba8c4555efeac89d17e"
+    },
+    {
+      "id": 17,
+      "name": "Frame Drum",
+      "file": "assets/audio/body-17.wav",
+      "preset": {
+        "material": 17,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.5230133235454559,
+      "rms": 0.016937979286187312,
+      "sha256": "dc2727a2a4b39fe7f0dc055aaa8236751e5eb0596bb415c9cee0a13c96e895ad"
+    },
+    {
+      "id": 18,
+      "name": "Udu",
+      "file": "assets/audio/body-18.wav",
+      "preset": {
+        "material": 18,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.2128124162554741,
+      "rms": 0.016181425215390618,
+      "sha256": "07b23cd0be1d2e79025782ef616b98beb7abb7adcf97550740e1fa98347304ce"
+    },
+    {
+      "id": 19,
+      "name": "Bamboo Drum",
+      "file": "assets/audio/body-19.wav",
+      "preset": {
+        "material": 19,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.24826720356941223,
+      "rms": 0.01222472502745243,
+      "sha256": "feed1de9cbb9ea0672ae4d872f3b5ba26c82f2a155fc1b5ff651a779284fb0a8"
+    },
+    {
+      "id": 20,
+      "name": "Tabla",
+      "file": "assets/audio/body-20.wav",
+      "preset": {
+        "material": 20,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.35857370495796204,
+      "rms": 0.022142830450994522,
+      "sha256": "b52c2de1442da10d9d20d2e7276a27e964a04f3885338b9447b93f44b137a064"
+    },
+    {
+      "id": 21,
+      "name": "Steel Tongue Drum",
+      "file": "assets/audio/body-21.wav",
+      "preset": {
+        "material": 21,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.23732396960258484,
+      "rms": 0.031013150541158576,
+      "sha256": "f11f328664cc060817a9ce79347a0c77caf400777b3da48dc23f1f15583f2c99"
+    },
+    {
+      "id": 22,
+      "name": "Hammered Strings",
+      "file": "assets/audio/body-22.wav",
+      "preset": {
+        "material": 22,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.17395249009132385,
+      "rms": 0.019427694540121658,
+      "sha256": "ffdc3e7b83c54cfb18128aa0041e319751cfaa7f52158a0c4b156d488edfb274"
+    },
+    {
+      "id": 23,
+      "name": "Plucked Strings",
+      "file": "assets/audio/body-23.wav",
+      "preset": {
+        "material": 23,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.17205582559108734,
+      "rms": 0.018463254309946216,
+      "sha256": "9c85637b98fc5c429d763b59366bec76da68ec918f5ec47229f7da68a3409a0c"
+    },
+    {
+      "id": 24,
+      "name": "Prepared Piano",
+      "file": "assets/audio/body-24.wav",
+      "preset": {
+        "material": 24,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.1631534844636917,
+      "rms": 0.011786258210611616,
+      "sha256": "40e555a900213fbffecd4b6412648196a6e743b05e379854f1e982714a8913de"
+    },
+    {
+      "id": 25,
+      "name": "Kalimba",
+      "file": "assets/audio/body-25.wav",
+      "preset": {
+        "material": 25,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.18160339444875717,
+      "rms": 0.023081189861608602,
+      "sha256": "0e8fb5694d0439914d15e5d0a177b68b77bf97e27fc0baedb7cd0aad1569a455"
+    },
+    {
+      "id": 26,
+      "name": "Vibraphone",
+      "file": "assets/audio/body-26.wav",
+      "preset": {
+        "material": 26,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.1757415384054184,
+      "rms": 0.036401453378648065,
+      "sha256": "ee5946310146f72417d1a35e18974db08903e97ea8010d35a9b6ef2fff9dcfc6"
+    },
+    {
+      "id": 27,
+      "name": "Marimba",
+      "file": "assets/audio/body-27.wav",
+      "preset": {
+        "material": 27,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.1984604075551033,
+      "rms": 0.017489056534888973,
+      "sha256": "fb1ad22b7fc2de3ed59090994cc5b0f4a2cc041d1cf4849622ae7b4fb36b2648"
+    },
+    {
+      "id": 28,
+      "name": "Tubular Bells",
+      "file": "assets/audio/body-28.wav",
+      "preset": {
+        "material": 28,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.3579653799533844,
+      "rms": 0.03397332848776208,
+      "sha256": "37bc88aad34f86c481437f30837894b8fa4556df403e085385e5d6f141280077"
+    },
+    {
+      "id": 29,
+      "name": "Spring Resonator",
+      "file": "assets/audio/body-29.wav",
+      "preset": {
+        "material": 29,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.7035255134105682,
+      "rms": 0.029255618420693952,
+      "sha256": "0d8d96f7f6d500eaf505acd596c54deae0d429a0a197130e128d00315e9c92b8"
+    },
+    {
+      "id": 30,
+      "name": "Waterphone",
+      "file": "assets/audio/body-30.wav",
+      "preset": {
+        "material": 30,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.6923963129520416,
+      "rms": 0.05347630872291101,
+      "sha256": "4aafc5fc9ff7a157b11eabac60bf64d79e5bb894ff67d0a23e82d6508f020787"
+    },
+    {
+      "id": 31,
+      "name": "Snare Drum",
+      "file": "assets/audio/body-31.wav",
+      "preset": {
+        "material": 31,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.5686596035957336,
+      "rms": 0.016228102330288666,
+      "sha256": "2dbb58b25f718882b6550b38519a133a48be16d7b84d441dbcab45fabcb6f8ec"
+    },
+    {
+      "id": 32,
+      "name": "Musical Saw",
+      "file": "assets/audio/body-32.wav",
+      "preset": {
+        "material": 32,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.15862730145454407,
+      "rms": 0.04616792123145159,
+      "sha256": "9c2a7f20cbb8371f353849a5990883b990d458f99d4e4a1c15bad61e0e12ed3b"
+    },
+    {
+      "id": 33,
+      "name": "Open Air Tube",
+      "file": "assets/audio/body-33.wav",
+      "preset": {
+        "material": 33,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.09396347776055336,
+      "rms": 0.013482463617412854,
+      "sha256": "2fdfdce7acf25fcffc798278aa68ab4d203c6f7c561e98e27ced6c123b02bcb7"
+    },
+    {
+      "id": 34,
+      "name": "Closed Air Tube",
+      "file": "assets/audio/body-34.wav",
+      "preset": {
+        "material": 34,
+        "frequency": 220,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.07205988094210625,
+      "rms": 0.014980645379698765,
+      "sha256": "ca1a68239d83fb2f301dac4de6b197e75213fe7fe2ef168400baa5603e96a173"
+    },
+    {
+      "id": 35,
+      "name": "Bamboo Angklung",
+      "file": "assets/audio/body-35.wav",
+      "preset": {
+        "material": 35,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.2747235596179962,
+      "rms": 0.02014548649587243,
+      "sha256": "77e9f2af837e4026e66c6557b07c5132acaa03dcabfac90d175d094080ca5dfa"
+    },
+    {
+      "id": 36,
+      "name": "Irregular Scrap Metal",
+      "file": "assets/audio/body-36.wav",
+      "preset": {
+        "material": 36,
+        "frequency": 110,
+        "volume": 0.45,
+        "harmonicity": 0,
+        "excitation": 0,
+        "auto": 0
+      },
+      "peak": 0.8488936126232147,
+      "rms": 0.03314970550113511,
+      "sha256": "3d576532a6ecc382391ec994346ae673d52a712cf710717301730f4470fd01a5"
+    }
+  ]
+}

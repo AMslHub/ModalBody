@@ -1,0 +1,474 @@
+Modal Body V2.9.1 — Parameter und Bedienung
+
+INSTALLATION
+Den vollständigen Inhalt von Modal-Body-Prebake-v2.9.1.txt in Strudel Warm
+unter Settings > Prebake einfügen, speichern und neu laden. Vorhandene andere
+Prebakes können davor stehen bleiben. Einen älteren Modal-Body-Prebake vollständig
+durch den neuen ersetzen. Danach in jedem Modal-Body-Pattern:
+
+await globalThis.loadMyModalBody()
+s("modalbody").mbmaterial("steelplate").mbexcitation("particle")
+
+Der Prebake enthält WASM, Parameterbeschreibung und AudioWorklet. Es müssen
+keine Dateien gehostet werden. Die separaten WASM/JSON-Dateien dienen dem
+Nachbau und anderen Integrationen. Strudel Warm selbst bleibt eine Web-App.
+Erforderlich: aktueller Browser mit AudioWorklet, WebAssembly SIMD und HTTPS.
+
+PARAMETERREGELN
+.mbparams({material:'steelplate', excitation:'particle', decay:1.8}) setzt
+mehrere Werte gemeinsam. Die unten aufgeführten kurzen Schlüssel gelten
+im Objekt; auch die mb-Methodennamen und vollständigen Faust-Labels sind erlaubt.
+Einzelne .mb...()-Methoden haben Vorrang vor den Werten aus .mbparams(),
+unabhängig von ihrer Reihenfolge in der Kette. Mehrere mbparams-Aufrufe werden
+zusammengeführt; der spätere Wert desselben Schlüssels gewinnt.
+
+Mini-Notation wird über die einzelnen Methoden verwendet:
+.mbposition("0.2 0.7 0.4").mbdecay("<0.5 1.8>")
+Im gemeinsamen Objekt feste Zahlen und symbolische Namen mit einfachen
+Anführungszeichen verwenden, etwa material:'steelplate'. Warm interpretiert
+doppelte Anführungszeichen und Backticks als Mini-Notation. Solche Pattern-
+Objekte gehören in die einzelnen .mb...()-Methoden, nicht in .mbparams().
+
+JEDES Ereignis beginnt mit den Faust-Standardwerten und überschreibt diese
+mit seinen Parametern. note() liefert die Frequenz, sofern keine Modal-Body-
+Frequenz ausdrücklich gesetzt wurde. Fehlende Werte werden nicht vom vorigen Anschlag geerbt.
+Ein s("modalbody")-Ereignis erzeugt standardmäßig einen manuellen Anschlag.
+Das ist die einzige Triggerkonvention: der Faust-HIT-Standard selbst ist 0.
+.mbhit(0) übernimmt nur Parameter, ohne manuellen Anschlag. Auto bleibt
+unabhängig davon der originale Faust-Autotrigger.
+
+Zahlen und numerische Strings werden akzeptiert. Werte werden auf die
+Faust-Grenzen begrenzt; ganzzahlige Schalter/Menüs und Modes werden gerastert.
+Fließkommaregler werden nicht künstlich auf ihre GUI-Schrittweite gerundet.
+Ungültige Namen, NaN und unbekannte mbparams-Schlüssel erzeugen einen Fehler.
+Symbolnamen sind unabhängig von Großschreibung, Leerzeichen und Bindestrichen.
+Numerische Strings haben Vorrang: Akkord "7" ist Index 7 (maj7), dom7 ist 18.
+
+MEHRERE KLANGKÖRPER
+await globalThis.loadMyModalBody({instances: 2}) lädt die Körper 0 und 1.
+.mbinstance(0) bzw. .mbinstance(1) wählt den Körper eines Ereignisses.
+Alternativ .mbparams({instance:1, material:'wood'}); .mbinstance() hat Vorrang.
+Auch .mbinstance("0 1") als Mini-Notation ist möglich. Ohne Angabe gilt ID 0.
+mbinstance ist ein zusätzlicher Routing-Parameter, kein Faust-Klangregler.
+Erlaubt sind ganzzahlige IDs 0..7, auch als numerische Strings. Die gewünschte
+Anzahl (1..8) muss vor dem Abspielen geladen werden. Ungeladene IDs erzeugen
+einen Fehler mit Ladehinweis; es gibt keine versteckte DSP-Erzeugung beim Hit.
+
+Jeder Körper besitzt eigene Parameter, Trigger-Queue, WASM-Speicher und
+Resonatorzustände. Mehrere Spuren mit derselben ID teilen sich denselben Körper.
+Alle 53 Klangregler, 37 Materialien und zehn Anregungen gelten pro Körper.
+Die Ausgänge werden addiert, ohne automatische Pegelnormalisierung. Deshalb
+bei mehreren Körpern mit niedrigerer mbvolume starten.
+
+Mehr Instanzen erhöhen CPU- und Speicherbedarf annähernd proportional.
+Jede Instanz besitzt 16 MiB WASM-Speicher zuzüglich Browser-/Host-Verwaltung.
+Auch ein stummer/gestoppter Körper rechnet weiter. Nur so bleibt sein laufender
+DSP-Zustand erhalten. Mit zwei beginnen; 5..8 sind nicht praktisch geprüft.
+Neue Körper möglichst bei gestopptem Pattern laden: deren erstmalige
+Initialisierung auf dem Audio-Thread kann laufende Wiedergabe unterbrechen.
+Weniger Instanzen anzugeben entfernt bereits geladene Körper nicht. Um Anzahl
+und Rechenlast wieder zu reduzieren, die Seite neu laden und weniger laden.
+
+MONOPHONER KLANGKÖRPER UND TIMING
+Jede Instanz bleibt ein dauerhaft aktiver monophoner Körper. Parameteränderungen
+wirken auf ihren gesamten bereits schwingenden Körper. Ein Material-/Frequenzwechsel
+kann daher auch den bestehenden Nachklang verändern, entsprechend der DSP.
+Es gibt keine neue Stimme und keine DSP-Initialisierung pro Anschlag.
+
+Strudel übergibt die absolute Audiozeit. Rechtzeitig eingegangene Ereignisse
+werden auf das nächste Sample gerundet; der Audioblock wird an dieser Stelle
+geteilt. Alle Parameter stehen vor der steigenden HIT-Flanke bereit. HIT ist
+ein Sample hoch und danach niedrig. Gleichzeitige oder direkt benachbarte
+Anschläge werden im Monokörper mit mindestens zwei Samples Abstand ausgeführt
+(bei 48 kHz: 41,67 Mikrosekunden). Das verhindert verschluckte steigende Flanken.
+Verspätet empfangene Ereignisse können nicht rückwirkend gespielt werden;
+sie laufen ab dem nächsten verfügbaren Sample und werden in status() gezählt.
+
+Die tatsächliche AudioWorklet-Blocklänge wird bei jedem Aufruf gelesen.
+Interne Teilstücke sind maximal 256 Samples groß; 128 ist keine Voraussetzung.
+Die Warteschlange ist auf 4096 Ereignisse begrenzt; Überlauf wird gemeldet.
+
+WIEDERHOLTES AUSFÜHREN UND STOP
+loadMyModalBody() kann wiederholt und gleichzeitig aufgerufen werden. Es lädt
+die bestehenden Instanzen wieder, registriert die Methoden einmal und erneuert
+bei jedem Aufruf die Sound-Anmeldung. Nach einem Projektwechsel werden die
+vorhandenen Körper mit dem neuen Strudel-Master verbunden. Diese Verbindung
+wird auch vor jedem Anschlag geprüft; es entstehen keine doppelten Routen.
+Beim Zurückwechseln genügt die Initialisierungszeile im Projekt, ohne Strg+R.
+Weitere angeforderte Körper werden ergänzt; kleinere/default Aufrufe entfernen
+keine Körper. Pro Aufruf werden in ALLEN Körpern ausstehende Anschläge verworfen
+und ihre Ausgänge wieder geöffnet; Resonatorzustände bleiben erhalten.
+Darum die Initialisierungszeile bei jeder Pattern-Ausführung beibehalten.
+
+Die Stop-Taste des geprüften Strudel Warm leert alle Queues, schaltet überall
+Auto aus und blendet alle Ausgänge kurz aus. Die DSPs laufen weiter. Bei erneutem
+Start werden die Ausgänge geöffnet und der nächste Event setzt seine Parameter.
+Der Zustand wird dabei nicht gelöscht. Alternativ modalBody.stop()/resume().
+Einzeln: modalBody.getInstance(1).stop()/resume(). Stop beendet nicht das Pattern;
+weiter eintreffende Ereignisse werden bei stummem Ausgang verarbeitet.
+Wenn sich die Warm-Scheduler-API künftig ändert, ist die manuelle Stop-Methode
+der Rückfallweg. Ein geschlossener/ersetzter AudioContext braucht zwangsläufig
+eine neue Instanz; normaler Pattern-Neustart verwendet denselben AudioContext.
+
+STEUERUNG UND EFFEKTE
+Jeder Klangkörper ist einmal mit Strudels Master-Ausgang verbunden.
+Pro-Ereignis-Effektketten wie .gain(), .room(), .lpf(), .pan(), .orbit(),
+ADSR und Noten-Dauer werden für dieses Instrument nicht angewendet. Verwende
+.mbvolume(), .mbstereo(), .mbfrequency(), .mbdecay() und die übrigen DSP-Regler.
+Normale Strudel-Noten werden automatisch in die Modal-Body-Frequenz umgerechnet:
+note("c3 e3 g3 c4").s("modalbody").mbvolume(0.2)
+Auch note("48 52 55 60") und n("0 2 4 7").scale("C3:major") funktionieren.
+Die Umrechnung erfolgt mit Strudels getFreq() vor dem Einreihen des Ereignisses;
+kein fmap und keine eigene Umrechnung im Pattern sind nötig.
+Priorität: mbfrequency > mbparams-Frequenz > note > Faust-Standardwert.
+Die drei Frequenzschlüssel im Objekt bleiben frequency, mbfrequency und das
+vollständige Faust-Label. Alle Frequenzen werden auf die Faust-Grenzen begrenzt.
+note() bestimmt die Grundfrequenz des Materialmodells, keine garantiert reine
+Sinustonhöhe. Die Materialverhältnisse bleiben unverändert. Jede Instanz bleibt
+monophon; gleichzeitige Noten erzeugen keine zusätzlichen unabhängigen Stimmen.
+Diese Begrenzung verhindert mehrere parallel verbundene Ausgänge desselben
+Körpers und erhält seinen zusammenhängenden Nachklang. Offline-Export über
+Strudels Export-Menü ist für diese dauerhafte Quelle nicht implementiert.
+
+.mbmodes() ist weiterhin steuerbar und startet bei 96. Es reduziert nicht die
+Anzahl kompilierter Resonatorinstanzen. MAX_BANKS bleibt fest auf 4.
+.mbdecay() ist der originale Faktor 0.1..4, keine zugesicherte Sekundenangabe.
+.mbposition() wird deutlicher mit .mbstrikeamount() oberhalb 0.
+
+DIAGNOSE
+await globalThis.modalBody.status()
+liefert den Status von Körper 0; await modalBody.statusAll() liefert alle.
+await modalBody.getInstance(1).status() liefert nur Körper 1.
+modalBody.instanceIds listet alle geladenen IDs auf.
+Der Status enthält instanceId, sampleRate, events, late, maxLateFrames,
+separated, nonfinite, pending, initializations, maxBlock, die aktuellen
+Klangparameter unter parameters und die sechs originalen Faust-Meter.
+initializations bleibt bei normalem wiederholtem Laden 1. late zählt zu spät
+angekommene Ereignisse, nicht Audioaussetzer des Betriebssystems.
+
+Die folgende Liste wird automatisch aus den tatsächlich kompilierten
+Faust-Modulen erzeugt. init ist der Standardwert; min/max sind die Grenzen.
+
+ALLE 53 PARAMETER
+
+mbhit(Wert) / mbparams-Schlüssel: hit
+  Faust: 01 Trigger/HIT
+  init=0; min=0; max=1; step=1; Einheit: ohne Einheit
+
+mbauto(Wert) / mbparams-Schlüssel: auto
+  Faust: 01 Trigger/Auto Trigger
+  init=0; min=0; max=1; step=1; Einheit: ohne Einheit
+
+mbautofreq(Wert) / mbparams-Schlüssel: autofreq
+  Faust: 01 Trigger/Frequency
+  init=2; min=0.1; max=25; step=0.01; Einheit: Hz
+
+mbstrength(Wert) / mbparams-Schlüssel: strength
+  Faust: 01 Trigger/Strength
+  init=0.8; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbhumanstrength(Wert) / mbparams-Schlüssel: humanstrength
+  Faust: 01 Trigger/Human Strength
+  init=0; min=0; max=50; step=1; Einheit: %
+
+mbfrequency(Wert) / mbparams-Schlüssel: frequency
+  Faust: 02 Body/Frequency
+  init=110; min=20; max=4000; step=0.01; Einheit: Hz
+
+mbsize(Wert) / mbparams-Schlüssel: size
+  Faust: 02 Body/Size
+  init=1; min=0.25; max=4; step=0.01; Einheit: ohne Einheit
+
+mbmodes(Wert) / mbparams-Schlüssel: modes
+  Faust: 02 Body/Modes
+  init=96; min=24; max=96; step=24; Einheit: ohne Einheit
+
+mbcomplexity(Wert) / mbparams-Schlüssel: complexity
+  Faust: 02 Body/Modal Complexity
+  init=0.65; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbtuning(Wert) / mbparams-Schlüssel: tuning
+  Faust: 02b Tuning/Tuning Mode
+  init=0; min=0; max=1; step=1; Einheit: ohne Einheit
+
+mbchord(Wert) / mbparams-Schlüssel: chord
+  Faust: 02b Tuning/Chord Type
+  init=12; min=0; max=35; step=1; Einheit: ohne Einheit
+
+mbharmonicity(Wert) / mbparams-Schlüssel: harmonicity
+  Faust: 02b Tuning/Harmonicity
+  init=0; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbdetune(Wert) / mbparams-Schlüssel: detune
+  Faust: 02b Tuning/Chord Detune
+  init=8; min=0; max=50; step=0.1; Einheit: cent
+
+mbvoicing(Wert) / mbparams-Schlüssel: voicing
+  Faust: 02c Spectral Voicing/Voicing
+  init=0; min=0; max=3; step=1; Einheit: ohne Einheit
+
+mbinversion(Wert) / mbparams-Schlüssel: inversion
+  Faust: 02c Spectral Voicing/Inversion
+  init=0; min=0; max=5; step=1; Einheit: ohne Einheit
+
+mbchordspread(Wert) / mbparams-Schlüssel: chordspread
+  Faust: 02c Spectral Voicing/Chord Spread
+  init=0; min=0; max=3; step=1; Einheit: ohne Einheit
+
+mbcore(Wert) / mbparams-Schlüssel: core
+  Faust: 02e Tonal Core/Tonal Core
+  init=0.65; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbcoredecay(Wert) / mbparams-Schlüssel: coredecay
+  Faust: 02e Tonal Core/Core Decay
+  init=1.5; min=0.1; max=8; step=0.01; Einheit: ohne Einheit
+
+mbcorebrightness(Wert) / mbparams-Schlüssel: corebrightness
+  Faust: 02e Tonal Core/Core Brightness
+  init=0.5; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbsympathetic(Wert) / mbparams-Schlüssel: sympathetic
+  Faust: 02f Sympathetic Resonance/Sympathetic Mix
+  init=0; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbcoupling(Wert) / mbparams-Schlüssel: coupling
+  Faust: 02f Sympathetic Resonance/Coupling Gain
+  init=1; min=0; max=4; step=0.01; Einheit: ohne Einheit
+
+mbmaterial(Wert) / mbparams-Schlüssel: material
+  Faust: 03 Material/Material
+  init=2; min=0; max=36; step=1; Einheit: ohne Einheit
+
+mbdecay(Wert) / mbparams-Schlüssel: decay
+  Faust: 03 Material/Decay
+  init=1; min=0.1; max=4; step=0.01; Einheit: ohne Einheit
+
+mbdecaytracking(Wert) / mbparams-Schlüssel: decaytracking
+  Faust: 03 Material/Decay Tracking
+  init=0.5; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbdamping(Wert) / mbparams-Schlüssel: damping
+  Faust: 03 Material/Damping
+  init=0.3; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbbrightness(Wert) / mbparams-Schlüssel: brightness
+  Faust: 03 Material/Brightness
+  init=0.5; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbstiffness(Wert) / mbparams-Schlüssel: stiffness
+  Faust: 03a Strings/String Stiffness
+  init=0.001; min=0; max=0.02; step=1e-05; Einheit: ohne Einheit
+
+mbpluck(Wert) / mbparams-Schlüssel: pluck
+  Faust: 03a Strings/Pluck - Strike Mix
+  init=0.5; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbcavity(Wert) / mbparams-Schlüssel: cavity
+  Faust: 03b Acoustic Cavity/Cavity Amount
+  init=0; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbcavitysize(Wert) / mbparams-Schlüssel: cavitysize
+  Faust: 03b Acoustic Cavity/Cavity Size
+  init=1; min=0.25; max=4; step=0.01; Einheit: ohne Einheit
+
+mbcavitydecay(Wert) / mbparams-Schlüssel: cavitydecay
+  Faust: 03b Acoustic Cavity/Cavity Decay
+  init=1; min=0.1; max=4; step=0.01; Einheit: ohne Einheit
+
+mbposition(Wert) / mbparams-Schlüssel: position
+  Faust: 04 Excitation/Strike Position
+  init=0.35; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbstrikeamount(Wert) / mbparams-Schlüssel: strikeamount
+  Faust: 04 Excitation/Strike Amount
+  init=0; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbhardness(Wert) / mbparams-Schlüssel: hardness
+  Faust: 04 Excitation/Strike Hardness
+  init=1; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbbessel(Wert) / mbparams-Schlüssel: bessel
+  Faust: 04 Excitation/Bessel Amount
+  init=1; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbexcitation(Wert) / mbparams-Schlüssel: excitation
+  Faust: 04a Advanced Excitation/Excitation Type
+  init=0; min=0; max=9; step=1; Einheit: ohne Einheit
+
+mbduration(Wert) / mbparams-Schlüssel: duration
+  Faust: 04b Advanced Stochastic/Duration
+  init=25; min=2; max=150; step=0.1; Einheit: ms
+
+mbdensity(Wert) / mbparams-Schlüssel: density
+  Faust: 04b Advanced Stochastic/Density
+  init=0.45; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbcolor(Wert) / mbparams-Schlüssel: color
+  Faust: 04b Advanced Stochastic/Color
+  init=0.5; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbpositionspread(Wert) / mbparams-Schlüssel: positionspread
+  Faust: 04b Advanced Stochastic/Position Spread
+  init=0.15; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbimpact(Wert) / mbparams-Schlüssel: impact
+  Faust: 04b Advanced Stochastic/Impact Mix
+  init=0.2; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbnonlinearity(Wert) / mbparams-Schlüssel: nonlinearity
+  Faust: 05 Nonlinear/Nonlinearity
+  init=0; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbbloom(Wert) / mbparams-Schlüssel: bloom
+  Faust: 05 Nonlinear/Bloom Amount
+  init=0.7; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbbloomtime(Wert) / mbparams-Schlüssel: bloomtime
+  Faust: 05 Nonlinear/Bloom Time
+  init=120; min=5; max=600; step=1; Einheit: ms
+
+mbcrash(Wert) / mbparams-Schlüssel: crash
+  Faust: 05 Nonlinear/Crash
+  init=0.65; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbstereo(Wert) / mbparams-Schlüssel: stereo
+  Faust: 07 Stereo/Stereo Spread
+  init=0.6; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbvolume(Wert) / mbparams-Schlüssel: volume
+  Faust: 08 Output/Volume
+  init=0.7; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mbheadroom(Wert) / mbparams-Schlüssel: headroom
+  Faust: 08 Output/Headroom
+  init=6; min=0; max=24; step=0.1; Einheit: dB
+
+mbsaturation(Wert) / mbparams-Schlüssel: saturation
+  Faust: 08 Output/Saturation
+  init=0; min=0; max=1; step=0.01; Einheit: ohne Einheit
+
+mblimiter(Wert) / mbparams-Schlüssel: limiter
+  Faust: 09 Protection/Limiter Enable
+  init=1; min=0; max=1; step=1; Einheit: ohne Einheit
+
+mblimitthreshold(Wert) / mbparams-Schlüssel: limitthreshold
+  Faust: 09 Protection/Limiter Threshold
+  init=0.85; min=0.3; max=0.95; step=0.01; Einheit: ohne Einheit
+
+mblimitrelease(Wert) / mbparams-Schlüssel: limitrelease
+  Faust: 09 Protection/Limiter Release
+  init=150; min=10; max=1000; step=1; Einheit: ms
+
+mbsoftclip(Wert) / mbparams-Schlüssel: softclip
+  Faust: 09 Protection/Softclip Threshold
+  init=0.9; min=0.5; max=0.95; step=0.01; Einheit: ohne Einheit
+
+
+SYMBOLISCHE NAMEN (einschließlich Kurzformen)
+
+mbtuning:
+  0: harmonic
+  1: chord
+
+mbchord:
+  0: unison
+  1: octaves
+  2: fifths
+  3: major, maj
+  4: minor, m, min
+  5: dim
+  6: aug
+  7: maj7
+  8: maj9
+  9: maj13
+  10: maj7sharp11
+  11: maj69
+  12: min7, m7
+  13: min9, m9
+  14: min11
+  15: min13
+  16: minmaj9
+  17: min69
+  18: dom7
+  19: dom9
+  20: dom11
+  21: dom13
+  22: dom7flat9
+  23: dom7sharp9
+  24: altered
+  25: sus2
+  26: sus4
+  27: sus9
+  28: halfdim
+  29: dim7
+  30: quartal
+  31: tritone
+  32: minpent
+  33: majpent
+  34: wholetone
+  35: cluster
+
+mbvoicing:
+  0: original
+  1: open
+  2: basssplit
+  3: upperstructure
+
+mbmaterial:
+  0: wood
+  1: glass
+  2: metal
+  3: ceramic
+  4: stone
+  5: sheetdrum
+  6: oilbarrel
+  7: metaltube
+  8: gong
+  9: steelplate
+  10: bell
+  11: cymbal
+  12: africanlogdrum
+  13: djembe
+  14: taiko
+  15: singingbowl
+  16: crystalbowl
+  17: framedrum
+  18: udu
+  19: bamboodrum
+  20: tabla
+  21: steeltonguedrum
+  22: hammeredstrings
+  23: pluckedstrings
+  24: preparedpiano
+  25: kalimba
+  26: vibraphone
+  27: marimba
+  28: tubularbells
+  29: springresonator
+  30: waterphone
+  31: snaredrum, snare
+  32: musicalsaw, saw
+  33: openairtube
+  34: closedairtube
+  35: bambooangklung, angklung
+  36: irregularscrapmetal, scrap
+
+mbexcitation:
+  0: legacyimpulse, impulse
+  1: metalhammer, metal
+  2: woodmallet, wood
+  3: feltmallet, felt
+  4: stochastic
+  5: advancedstochastic, advanced
+  6: stochasticbrush, brush
+  7: particleimpact, particle
+  8: randombounce, bounce
+  9: stochasticfriction, friction
+
+mblimiter:
+  0: off
+  1: on
+
+
+QUELLSTAND
+SHA256 ModalBody.dsp: 6ddd5fcb7e827ad726bf3bb87032a594753671f77e9f6219447126b27c1e1249
